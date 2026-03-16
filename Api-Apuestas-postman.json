@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "API Apuestas",
+    "_postman_id": "a1b2c3d4",
+    "description": "Colección de endpoints para API de apuestas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/register",
+          "host": ["{{base_url}}"],
+          "path": ["api","register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"nombre\":\"Juan\",\n\"email\":\"juan@test.com\",\n\"password\":\"123456\",\n\"rol\":\"usuario\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": ["{{base_url}}"],
+          "path": ["api","login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"email\":\"juan@test.com\",\n\"password\":\"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Eventos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/eventos",
+          "host": ["{{base_url}}"],
+          "path": ["api","eventos"]
+        }
+      }
+    },
+    {
+      "name": "Apostar",
+      "request": {
+        "method": "POST",
+        "header":[
+          {
+            "key":"Authorization",
+            "value":"Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/apuestas",
+          "host": ["{{base_url}}"],
+          "path": ["api","apuestas"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"evento_id\":1,\n\"tipo_apuesta\":\"local\",\n\"monto\":1000\n}"
+        }
+      }
+    },
+    {
+      "name": "Mis Apuestas",
+      "request": {
+        "method": "GET",
+        "header":[
+          {
+            "key":"Authorization",
+            "value":"Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/mis-apuestas",
+          "host": ["{{base_url}}"],
+          "path": ["api","mis-apuestas"]
+        }
+      }
+    }
+  ]
+}
